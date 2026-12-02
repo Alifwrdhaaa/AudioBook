@@ -361,6 +361,193 @@ input[type='range'].canva-scrubber::-moz-range-thumb {
     animation: pbMusicSway 1.8s ease-in-out infinite;
 }
 
+/* Interactive Toy-Like Tactile Button System */
+@keyframes pbCtaFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+@keyframes pbSpeakerWiggle {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-12deg);
+    }
+    50% {
+        transform: rotate(12deg);
+    }
+    75% {
+        transform: rotate(-7deg);
+    }
+}
+
+@keyframes pbQuizPop {
+    0% {
+        transform: scale(1);
+    }
+    40% {
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.99);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes pbQuizShake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    20% {
+        transform: translateX(-6px);
+    }
+    40% {
+        transform: translateX(6px);
+    }
+    60% {
+        transform: translateX(-4px);
+    }
+    80% {
+        transform: translateX(4px);
+    }
+}
+
+.pb-btn {
+    transition:
+        transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease,
+        opacity 180ms ease;
+    will-change: transform;
+}
+
+.pb-btn:not(:disabled):hover {
+    transform: translateY(-3px) scale(1.02);
+}
+
+.pb-btn:not(:disabled):active {
+    transform: translateY(3px) scale(0.97);
+}
+
+.pb-btn-3d-green {
+    box-shadow: 0 4px 0 0 #2B7A4B;
+}
+
+.pb-btn-3d-green:not(:disabled):hover {
+    box-shadow: 0 7px 0 0 #2B7A4B;
+}
+
+.pb-btn-3d-green:not(:disabled):active {
+    box-shadow: 0 1px 0 0 #2B7A4B;
+}
+
+.pb-btn-3d-yellow {
+    box-shadow: 0 4px 0 0 #D9A726;
+}
+
+.pb-btn-3d-yellow:not(:disabled):hover {
+    box-shadow: 0 7px 0 0 #D9A726;
+}
+
+.pb-btn-3d-yellow:not(:disabled):active {
+    box-shadow: 0 1px 0 0 #D9A726;
+}
+
+.pb-btn-3d-blue {
+    box-shadow: 0 4px 0 0 #144B94;
+}
+
+.pb-btn-3d-blue:not(:disabled):hover {
+    box-shadow: 0 7px 0 0 #144B94;
+}
+
+.pb-btn-3d-blue:not(:disabled):active {
+    box-shadow: 0 1px 0 0 #144B94;
+}
+
+.pb-btn-3d-coral {
+    box-shadow: 0 4px 0 0 #A82626;
+}
+
+.pb-btn-3d-coral:not(:disabled):hover {
+    box-shadow: 0 7px 0 0 #A82626;
+}
+
+.pb-btn-3d-coral:not(:disabled):active {
+    box-shadow: 0 1px 0 0 #A82626;
+}
+
+.pb-btn-3d-white {
+    box-shadow: 0 3px 0 0 #CFE6DE;
+}
+
+.pb-btn-3d-white:not(:disabled):hover {
+    box-shadow: 0 6px 0 0 #B8DDD0;
+}
+
+.pb-btn-3d-white:not(:disabled):active {
+    box-shadow: 0 1px 0 0 #CFE6DE;
+}
+
+.pb-btn-shimmer {
+    position: relative;
+    overflow: hidden;
+}
+
+.pb-btn-shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -140%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+    transform: skewX(-20deg);
+    pointer-events: none;
+}
+
+.pb-btn-shimmer:not(:disabled):hover::after {
+    left: 220%;
+    transition: left 550ms ease;
+}
+
+.pb-cta-float {
+    animation: pbCtaFloat 3.4s ease-in-out infinite;
+}
+
+.pb-cta-float:hover {
+    animation-play-state: paused;
+}
+
+.pb-icon-slide {
+    transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pb-icon-speaker {
+    transform-origin: center;
+}
+
+.group:hover .pb-icon-speaker {
+    animation: pbSpeakerWiggle 0.42s ease-in-out;
+}
+
+.pb-quiz-pop {
+    animation: pbQuizPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pb-quiz-shake {
+    animation: pbQuizShake 0.4s ease-in-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

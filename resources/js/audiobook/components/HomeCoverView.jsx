@@ -76,29 +76,49 @@ export default function HomeCoverView({ chapter, onStart }) {
                     )}
 
                     <div className="pt-2 flex flex-wrap items-center gap-3.5">
-                        <button
-                            type="button"
-                            onClick={() => {
-                                playSfx('tap');
-                                onStart();
-                            }}
-                            className="min-h-[52px] px-7 py-3 rounded-2xl bg-[#3FA368] hover:bg-[#37945D] border-b-4 border-[#2B7A4B] text-white font-nunito font-extrabold text-base active:translate-y-0.5 active:border-b-2 inline-flex items-center gap-2 transition-all"
-                        >
-                            <span>Mulai Belajar</span>
-                            <ArrowRight className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />
-                        </button>
+                        <span className="inline-flex pb-cta-float">
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    playSfx('tap');
+                                    onStart();
+                                }}
+                                className="group pb-btn pb-btn-3d-green pb-btn-shimmer min-h-[52px] px-7 py-3 rounded-2xl bg-[#3FA368] hover:bg-[#37945D] text-white font-nunito font-extrabold text-base inline-flex items-center gap-2"
+                            >
+                                <span>Mulai Belajar</span>
+                                <ArrowRight
+                                    className="w-5 h-5 pb-icon-slide group-hover:translate-x-1.5"
+                                    strokeWidth={2.5}
+                                    aria-hidden="true"
+                                />
+                            </button>
+                        </span>
 
                         <button
                             type="button"
                             onClick={() => toggleNarration(openingSource)}
-                            className="min-h-[52px] px-6 py-3 rounded-2xl bg-[#FAD25A] hover:bg-[#F5C642] border-b-4 border-[#D9A726] text-[#1F2937] font-nunito font-extrabold text-sm sm:text-base active:translate-y-0.5 active:border-b-2 inline-flex items-center gap-2 transition-all uppercase tracking-wide"
+                            className="group pb-btn pb-btn-3d-yellow pb-btn-shimmer min-h-[52px] px-6 py-3 rounded-2xl bg-[#FAD25A] hover:bg-[#F5C642] text-[#1F2937] font-nunito font-extrabold text-sm sm:text-base inline-flex items-center gap-2 uppercase tracking-wide"
                         >
                             {isOpeningActive ? (
-                                <Pause className="w-5 h-5" strokeWidth={2.25} aria-hidden="true" />
+                                <>
+                                    <Pause className="w-5 h-5 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+                                    <span>Jeda Audio</span>
+                                    <span className="inline-flex items-end gap-0.5 h-3.5 ml-0.5" aria-hidden="true">
+                                        <span className="w-0.5 h-2.5 rounded-full bg-[#1F2937] pb-wave-bar pb-wave-1" />
+                                        <span className="w-0.5 h-3.5 rounded-full bg-[#1F2937] pb-wave-bar pb-wave-2" />
+                                        <span className="w-0.5 h-2 rounded-full bg-[#1F2937] pb-wave-bar pb-wave-3" />
+                                    </span>
+                                </>
                             ) : (
-                                <Volume2 className="w-5 h-5" strokeWidth={2.25} aria-hidden="true" />
+                                <>
+                                    <Volume2
+                                        className="w-5 h-5 shrink-0 pb-icon-speaker"
+                                        strokeWidth={2.25}
+                                        aria-hidden="true"
+                                    />
+                                    <span>AUDIO PEMBUKA</span>
+                                </>
                             )}
-                            <span>{isOpeningActive ? 'Jeda Audio' : 'AUDIO PEMBUKA'}</span>
                         </button>
                     </div>
                 </div>

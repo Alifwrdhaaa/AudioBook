@@ -22,7 +22,7 @@ export default function PillNavBar({ activeStep, hasQuiz, onSelectStep }) {
             aria-label="Navigasi tahapan audiobook"
             className="w-full max-w-5xl mx-auto px-4 pt-4"
         >
-            <div className="flex flex-wrap items-center justify-center gap-2" role="tablist">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 py-1" role="tablist">
                 {visibleTabs.map((tab) => {
                     const isActive = normalizedActive === tab.key;
                     return (
@@ -35,10 +35,10 @@ export default function PillNavBar({ activeStep, hasQuiz, onSelectStep }) {
                                 playSfx('tap');
                                 onSelectStep(tab.key);
                             }}
-                            className={`min-h-[44px] px-4 sm:px-5 py-2 rounded-full border-2 text-xs sm:text-sm font-extrabold tracking-wide transition-all active:translate-y-[1px] ${
+                            className={`pb-btn min-h-[44px] px-4 sm:px-5 py-2 rounded-full border-2 text-xs sm:text-sm font-extrabold tracking-wide ${
                                 isActive
-                                    ? 'bg-canva-blue text-white border-canva-blueDark shadow-canva-blue'
-                                    : 'bg-white text-canva-muted border-canva-border hover:border-canva-blueBright hover:text-canva-ink'
+                                    ? 'bg-canva-blue text-white border-canva-blueDark pb-btn-3d-blue'
+                                    : 'bg-white text-canva-muted border-canva-border pb-btn-3d-white hover:border-canva-blueBright hover:text-canva-ink'
                             }`}
                         >
                             {tab.label}

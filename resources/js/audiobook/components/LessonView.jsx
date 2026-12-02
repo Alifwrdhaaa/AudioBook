@@ -37,14 +37,14 @@ export default function LessonView({
                     <button
                         type="button"
                         onClick={onBack}
-                        className="min-h-[44px] px-5 py-2.5 rounded-2xl bg-white border-2 border-canva-border font-bold text-sm"
+                        className="group pb-btn pb-btn-3d-white min-h-[44px] px-5 py-2.5 rounded-2xl bg-white border-2 border-canva-border font-bold text-sm"
                     >
                         KEMBALI
                     </button>
                     <button
                         type="button"
                         onClick={onNext}
-                        className="min-h-[44px] px-5 py-2.5 rounded-2xl bg-canva-green text-white font-bold text-sm"
+                        className="group pb-btn pb-btn-3d-green pb-btn-shimmer min-h-[44px] px-5 py-2.5 rounded-2xl bg-canva-green text-white font-bold text-sm"
                     >
                         LANJUTKAN
                     </button>
@@ -82,10 +82,10 @@ export default function LessonView({
                                     playSfx('tap');
                                     onSelectLesson(idx);
                                 }}
-                                className={`min-h-[40px] px-3.5 py-1.5 rounded-xl border-2 text-xs font-extrabold transition-colors ${
+                                className={`pb-btn min-h-[40px] px-3.5 py-1.5 rounded-xl border-2 text-xs font-extrabold ${
                                     isActive
-                                        ? 'bg-canva-blue text-white border-canva-blueDark'
-                                        : 'bg-canva-canvas text-canva-ink border-canva-border hover:border-canva-blueBright'
+                                        ? 'bg-canva-blue text-white border-canva-blueDark pb-btn-3d-blue'
+                                        : 'bg-canva-canvas text-canva-ink border-canva-border pb-btn-3d-white hover:border-canva-blueBright'
                                 }`}
                             >
                                 Materi {idx + 1}: {item.title}
@@ -204,10 +204,10 @@ export default function LessonView({
                                         playSfx('tap');
                                         setFlipped((prev) => ({ ...prev, [key]: !prev[key] }));
                                     }}
-                                    className={`rounded-2xl border-2 p-5 text-left flex flex-col justify-between min-h-[150px] transition-all active:translate-y-[1px] ${
+                                    className={`group pb-btn rounded-2xl border-2 p-5 text-left flex flex-col justify-between min-h-[150px] ${
                                         isOpen
-                                            ? CARD_PASTEL[colorKey]
-                                            : 'bg-white border-canva-border shadow-canva-soft hover:border-canva-blueBright'
+                                            ? `${CARD_PASTEL[colorKey]} pb-btn-3d-white`
+                                            : 'bg-white border-canva-border pb-btn-3d-white hover:border-canva-blueBright'
                                     }`}
                                 >
                                     {!isOpen ? (
@@ -271,9 +271,9 @@ export default function LessonView({
                         playSfx('tap');
                         onBack();
                     }}
-                    className="min-h-[48px] px-5 py-2.5 rounded-2xl bg-white border-2 border-canva-border hover:border-canva-ink text-canva-ink font-extrabold text-sm inline-flex items-center gap-2"
+                    className="group pb-btn pb-btn-3d-white min-h-[48px] px-5 py-2.5 rounded-2xl bg-white border-2 border-canva-border hover:border-canva-ink text-canva-ink font-extrabold text-sm inline-flex items-center gap-2"
                 >
-                    <ArrowLeft className="w-4 h-4" strokeWidth={2.5} aria-hidden="true" />
+                    <ArrowLeft className="w-4 h-4 pb-icon-slide group-hover:-translate-x-1.5" strokeWidth={2.5} aria-hidden="true" />
                     <span>KEMBALI</span>
                 </button>
 
@@ -281,14 +281,24 @@ export default function LessonView({
                     <button
                         type="button"
                         onClick={() => toggleNarration(audioSource)}
-                        className="min-h-[48px] px-5 py-2.5 rounded-2xl bg-canva-yellow hover:brightness-105 text-canva-ink font-extrabold text-sm shadow-canva-yellow active:translate-y-[2px] active:shadow-none inline-flex items-center gap-2"
+                        className="group pb-btn pb-btn-3d-yellow pb-btn-shimmer min-h-[48px] px-5 py-2.5 rounded-2xl bg-canva-yellow hover:brightness-105 text-canva-ink font-extrabold text-sm inline-flex items-center gap-2"
                     >
                         {isLessonPlaying ? (
-                            <Pause className="w-4 h-4" strokeWidth={2.25} aria-hidden="true" />
+                            <>
+                                <Pause className="w-4 h-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+                                <span>JEDA AUDIO</span>
+                                <span className="inline-flex items-end gap-0.5 h-3.5 ml-0.5" aria-hidden="true">
+                                    <span className="w-0.5 h-2.5 rounded-full bg-canva-ink pb-wave-bar pb-wave-1" />
+                                    <span className="w-0.5 h-3.5 rounded-full bg-canva-ink pb-wave-bar pb-wave-2" />
+                                    <span className="w-0.5 h-2 rounded-full bg-canva-ink pb-wave-bar pb-wave-3" />
+                                </span>
+                            </>
                         ) : (
-                            <Volume2 className="w-4 h-4" strokeWidth={2.25} aria-hidden="true" />
+                            <>
+                                <Volume2 className="w-4 h-4 shrink-0 pb-icon-speaker" strokeWidth={2.25} aria-hidden="true" />
+                                <span>AUDIO MATERI</span>
+                            </>
                         )}
-                        <span>{isLessonPlaying ? 'JEDA AUDIO' : 'AUDIO MATERI'}</span>
                     </button>
 
                     <button
@@ -297,10 +307,10 @@ export default function LessonView({
                             playSfx('tap');
                             onNext();
                         }}
-                        className="min-h-[48px] px-6 py-2.5 rounded-2xl bg-canva-green hover:brightness-105 text-white font-extrabold text-sm shadow-canva-green active:translate-y-[2px] active:shadow-none inline-flex items-center gap-2"
+                        className="group pb-btn pb-btn-3d-green pb-btn-shimmer min-h-[48px] px-6 py-2.5 rounded-2xl bg-canva-green hover:brightness-105 text-white font-extrabold text-sm inline-flex items-center gap-2"
                     >
                         <span>LANJUTKAN</span>
-                        <ArrowRight className="w-4 h-4" strokeWidth={2.5} aria-hidden="true" />
+                        <ArrowRight className="w-4 h-4 pb-icon-slide group-hover:translate-x-1.5" strokeWidth={2.5} aria-hidden="true" />
                     </button>
                 </div>
             </div>

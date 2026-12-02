@@ -97,10 +97,10 @@ export default function TopHeaderBar({
                         type="button"
                         onClick={() => toggleNarration()}
                         aria-pressed={isNarrationPlaying}
-                        className={`min-h-[42px] px-4 py-2 rounded-full border-2 font-nunito text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-all hover:-translate-y-0.5 active:translate-y-0.5 ${
+                        className={`group pb-btn min-h-[42px] px-4 py-2 rounded-full border-2 font-nunito text-xs sm:text-sm font-bold inline-flex items-center gap-2 ${
                             isNarrationPlaying
-                                ? 'bg-canva-blue text-white border-canva-blueDark shadow-canva-blue'
-                                : 'bg-canva-yellow text-canva-ink border-canva-yellowDark shadow-canva-yellow'
+                                ? 'bg-canva-blue text-white border-canva-blueDark pb-btn-3d-blue'
+                                : 'bg-canva-yellow text-canva-ink border-canva-yellowDark pb-btn-3d-yellow pb-btn-shimmer'
                         }`}
                     >
                         {isNarrationPlaying ? (
@@ -115,7 +115,7 @@ export default function TopHeaderBar({
                             </>
                         ) : (
                             <>
-                                <Volume2 className="w-4 h-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+                                <Volume2 className="w-4 h-4 shrink-0 pb-icon-speaker" strokeWidth={2.25} aria-hidden="true" />
                                 <span>Putar Narasi</span>
                             </>
                         )}
@@ -128,10 +128,10 @@ export default function TopHeaderBar({
                             toggleBgm();
                         }}
                         aria-pressed={bgmEnabled}
-                        className={`min-h-[42px] px-4 py-2 rounded-full border-2 font-nunito text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-all hover:-translate-y-0.5 active:translate-y-0.5 ${
+                        className={`group pb-btn min-h-[42px] px-4 py-2 rounded-full border-2 font-nunito text-xs sm:text-sm font-bold inline-flex items-center gap-2 ${
                             bgmEnabled
-                                ? 'bg-canva-green text-white border-canva-greenDark shadow-canva-green'
-                                : 'bg-white text-canva-muted border-[#CFE6DE] hover:border-canva-ink hover:text-canva-ink'
+                                ? 'bg-canva-green text-white border-canva-greenDark pb-btn-3d-green'
+                                : 'bg-white text-canva-muted border-[#CFE6DE] pb-btn-3d-white hover:border-canva-ink hover:text-canva-ink'
                         }`}
                     >
                         <Music

@@ -1,10 +1,10 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight, Compass, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Compass, Pause, Volume2 } from 'lucide-react';
 import { useAudiobookAudio } from '../context/AudiobookAudioContext';
 import AudioProgressStrip from './AudioProgressStrip';
 
 export default function OutcomeView({ chapter, onBack, onNext }) {
-    const { toggleNarration, playSfx } = useAudiobookAudio();
+    const { activeSource, isNarrationPlaying, toggleNarration, playSfx } = useAudiobookAudio();
 
     const audioSource = {
         key: `outcome-${chapter.id}`,
@@ -12,6 +12,7 @@ export default function OutcomeView({ chapter, onBack, onNext }) {
         audioUrl: chapter.learning_outcome_audio_url,
         narrationText: chapter.learning_outcome_narration_text,
     };
+    const isOutcomePlaying = activeSource?.key === audioSource.key && isNarrationPlaying;
 
     return (
         <div className="space-y-6">
@@ -33,10 +34,24 @@ export default function OutcomeView({ chapter, onBack, onNext }) {
                 <button
                     type="button"
                     onClick={() => toggleNarration(audioSource)}
-                    className="min-h-[44px] px-4 py-2 rounded-full bg-canva-yellow border-2 border-canva-yellowDark text-canva-ink font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shrink-0 self-start sm:self-auto"
+                    className="group pb-btn pb-btn-3d-yellow pb-btn-shimmer min-h-[44px] px-4 py-2 rounded-full bg-canva-yellow border-2 border-canva-yellowDark text-canva-ink font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shrink-0 self-start sm:self-auto"
                 >
-                    <Volume2 className="w-4 h-4" strokeWidth={2.25} aria-hidden="true" />
-                    <span>AUDIO CAPAIAN</span>
+                    {isOutcomePlaying ? (
+                        <>
+                            <Pause className="w-4 h-4 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+                            <span>JEDA AUDIO</span>
+                            <span className="inline-flex items-end gap-0.5 h-3.5 ml-0.5" aria-hidden="true">
+                                <span className="w-0.5 h-2.5 rounded-full bg-canva-ink pb-wave-bar pb-wave-1" />
+                                <span className="w-0.5 h-3.5 rounded-full bg-canva-ink pb-wave-bar pb-wave-2" />
+                                <span className="w-0.5 h-2 rounded-full bg-canva-ink pb-wave-bar pb-wave-3" />
+                            </span>
+                        </>
+                    ) : (
+                        <>
+                            <Volume2 className="w-4 h-4 shrink-0 pb-icon-speaker" strokeWidth={2.25} aria-hidden="true" />
+                            <span>AUDIO CAPAIAN</span>
+                        </>
+                    )}
                 </button>
             </div>
 
@@ -60,9 +75,9 @@ export default function OutcomeView({ chapter, onBack, onNext }) {
                         playSfx('tap');
                         onBack();
                     }}
-                    className="min-h-[48px] px-5 py-2.5 rounded-2xl bg-white border-2 border-canva-border hover:border-canva-ink text-canva-ink font-extrabold text-sm inline-flex items-center gap-2"
+                    className="group pb-btn pb-btn-3d-white min-h-[48px] px-5 py-2.5 rounded-2xl bg-white border-2 border-canva-border hover:border-canva-ink text-canva-ink font-extrabold text-sm inline-flex items-center gap-2"
                 >
-                    <ArrowLeft className="w-4 h-4" strokeWidth={2.5} aria-hidden="true" />
+                    <ArrowLeft className="w-4 h-4 pb-icon-slide group-hover:-translate-x-1.5" strokeWidth={2.5} aria-hidden="true" />
                     <span>KEMBALI</span>
                 </button>
 
@@ -72,10 +87,10 @@ export default function OutcomeView({ chapter, onBack, onNext }) {
                         playSfx('tap');
                         onNext();
                     }}
-                    className="min-h-[48px] px-6 py-2.5 rounded-2xl bg-canva-green hover:brightness-105 text-white font-extrabold text-sm shadow-canva-green active:translate-y-[2px] active:shadow-none inline-flex items-center gap-2"
+                    className="group pb-btn pb-btn-3d-green pb-btn-shimmer min-h-[48px] px-6 py-2.5 rounded-2xl bg-canva-green hover:brightness-105 text-white font-extrabold text-sm inline-flex items-center gap-2"
                 >
                     <span>MULAI MATERI</span>
-                    <ArrowRight className="w-4 h-4" strokeWidth={2.5} aria-hidden="true" />
+                    <ArrowRight className="w-4 h-4 pb-icon-slide group-hover:translate-x-1.5" strokeWidth={2.5} aria-hidden="true" />
                 </button>
             </div>
         </div>
