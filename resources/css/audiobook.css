@@ -329,6 +329,38 @@ input[type='range'].canva-scrubber::-moz-range-thumb {
     animation-delay: 0.12s;
 }
 
+@keyframes pbLogoIdle {
+    0%, 100% {
+        transform: translateY(0) rotate(-1.2deg);
+    }
+    50% {
+        transform: translateY(-2.5px) rotate(1.2deg);
+    }
+}
+
+@keyframes pbMusicSway {
+    0%, 100% {
+        transform: translateY(0) rotate(-9deg);
+    }
+    50% {
+        transform: translateY(-1.5px) rotate(9deg);
+    }
+}
+
+.pb-logo-idle {
+    transform-origin: center;
+    animation: pbLogoIdle 3.8s ease-in-out infinite;
+}
+
+.group:hover .pb-logo-idle {
+    animation-play-state: paused;
+}
+
+.pb-music-sway {
+    transform-origin: center;
+    animation: pbMusicSway 1.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

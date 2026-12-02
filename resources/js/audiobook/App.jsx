@@ -140,6 +140,7 @@ function AudiobookWorkspace({ data, activeSlug, onSelectChapter }) {
                     chapters={chapters}
                     activeSlug={chapter.slug}
                     onSelectChapter={onSelectChapter}
+                    onGoHome={() => goToStep('home')}
                 />
 
                 <PillNavBar activeStep={step} hasQuiz={hasQuiz} onSelectStep={goToStep} />
