@@ -4,7 +4,7 @@
     "name": "bootstrap"
   },
   "resources/css/app.css": {
-    "file": "assets/app-B5sJ3GlY.css",
+    "file": "assets/app-D-KUrcfO.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -13,7 +13,7 @@
     ]
   },
   "resources/css/audiobook.css": {
-    "file": "assets/audiobook-DSTP_y2G.css",
+    "file": "assets/audiobook-BLR65IfB.css",
     "src": "resources/css/audiobook.css",
     "isEntry": true,
     "name": "audiobook",
@@ -31,7 +31,7 @@
     ]
   },
   "resources/js/audiobook/main.jsx": {
-    "file": "assets/main-Bs_zr8q-.js",
+    "file": "assets/main-CtLjD1yW.js",
     "name": "main",
     "src": "resources/js/audiobook/main.jsx",
     "isEntry": true,

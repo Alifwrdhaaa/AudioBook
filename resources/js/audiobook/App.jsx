@@ -156,7 +156,13 @@ function AudiobookWorkspace({ data, activeSlug, onSelectChapter }) {
                     </div>
 
                     {/* Main Centered White Card */}
-                    <section className="bg-white rounded-3xl border-2 border-canva-border shadow-canva-card p-6 sm:p-8 lg:p-10">
+                    <section
+                        className={`${
+                            step === 'home'
+                                ? 'bg-gradient-to-r from-white via-white to-[#EFFAF5]'
+                                : 'bg-white'
+                        } rounded-3xl border-2 border-canva-border shadow-canva-card p-6 sm:p-8 lg:p-10`}
+                    >
                         {step === 'home' && (
                             <HomeCoverView chapter={chapter} onStart={() => goToStep('tujuan')} />
                         )}

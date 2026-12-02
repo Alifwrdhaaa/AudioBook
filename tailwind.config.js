@@ -13,7 +13,8 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Plus Jakarta Sans', ...defaultTheme.fontFamily.sans],
+                sans: ['Nunito', 'Plus Jakarta Sans', ...defaultTheme.fontFamily.sans],
+                nunito: ['Nunito', ...defaultTheme.fontFamily.sans],
                 display: ['Fredoka', ...defaultTheme.fontFamily.sans],
             },
             colors: {

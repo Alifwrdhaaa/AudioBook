@@ -1,7 +1,40 @@
 import React from 'react';
-import { ArrowRight, BookOpen, Headphones, Pause, Volume2 } from 'lucide-react';
+import { ArrowRight, Pause, Volume2 } from 'lucide-react';
 import { useAudiobookAudio } from '../context/AudiobookAudioContext';
 import AudioProgressStrip from './AudioProgressStrip';
+import InteractiveSchoolIllustration from './InteractiveSchoolIllustration';
+
+function SparkleIcon() {
+    return (
+        <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+            className="shrink-0"
+        >
+            <path
+                d="M12 2 Q13.8 10.2 22 12 Q13.8 13.8 12 22 Q10.2 13.8 2 12 Q10.2 10.2 12 2 Z"
+                fill="#F4B829"
+            />
+        </svg>
+    );
+}
+
+function renderTwoToneTitle(rawTitle) {
+    const words = String(rawTitle || 'OPINI DAN FAKTA')
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+
+    return words.map((word, index) => (
+        <React.Fragment key={`${word}-${index}`}>
+            {index > 0 && ' '}
+            <span className={index % 2 === 0 ? 'text-[#398856]' : 'text-[#2574DB]'}>{word}</span>
+        </React.Fragment>
+    ));
+}
 
 export default function HomeCoverView({ chapter, onStart }) {
     const { activeSource, isNarrationPlaying, toggleNarration, playSfx } = useAudiobookAudio();
@@ -17,38 +50,39 @@ export default function HomeCoverView({ chapter, onStart }) {
 
     return (
         <div className="space-y-6">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
                 {/* Left Copy & CTA */}
                 <div className="lg:col-span-7 space-y-5">
-                    <span className="inline-block px-3.5 py-1.5 rounded-full bg-canva-pastelMint border-2 border-canva-pastelMintBorder text-canva-green text-xs font-extrabold tracking-wider uppercase">
-                        {chapter.badge_text || 'BELAJAR SAMBIL BERMAIN'}
+                    <span className="inline-flex items-center gap-2 rounded-full bg-[#FEF2C0] text-[#785413] px-4 py-1.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider font-nunito">
+                        <SparkleIcon />
+                        <span>{chapter.badge_text || 'BELAJAR SAMBIL BERMAIN'}</span>
                     </span>
 
-                    <div className="space-y-2">
-                        <h1 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-canva-ink leading-[1.15]">
-                            {chapter.title}
+                    <div className="space-y-2.5">
+                        <h1 className="font-display font-bold uppercase leading-[1.05] tracking-tight text-5xl sm:text-6xl break-words">
+                            {renderTwoToneTitle(chapter.title)}
                         </h1>
                         {chapter.subtitle && (
-                            <p className="font-display font-semibold text-xl sm:text-2xl text-canva-blue leading-snug">
+                            <p className="font-nunito text-xl font-bold text-[#18314F] leading-snug">
                                 {chapter.subtitle}
                             </p>
                         )}
                     </div>
 
                     {chapter.tagline && (
-                        <p className="text-base sm:text-lg text-canva-muted leading-relaxed">
+                        <p className="font-nunito text-lg font-bold text-[#2574DB] leading-relaxed">
                             {chapter.tagline}
                         </p>
                     )}
 
-                    <div className="pt-2 flex flex-wrap items-center gap-3">
+                    <div className="pt-2 flex flex-wrap items-center gap-3.5">
                         <button
                             type="button"
                             onClick={() => {
                                 playSfx('tap');
                                 onStart();
                             }}
-                            className="min-h-[50px] px-7 py-3 rounded-2xl bg-canva-green hover:brightness-105 text-white font-extrabold text-base shadow-canva-green active:translate-y-[2px] active:shadow-none inline-flex items-center gap-2 transition-all"
+                            className="min-h-[52px] px-7 py-3 rounded-2xl bg-[#3FA368] hover:bg-[#37945D] border-b-4 border-[#2B7A4B] text-white font-nunito font-extrabold text-base active:translate-y-0.5 active:border-b-2 inline-flex items-center gap-2 transition-all"
                         >
                             <span>Mulai Belajar</span>
                             <ArrowRight className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />
@@ -57,7 +91,7 @@ export default function HomeCoverView({ chapter, onStart }) {
                         <button
                             type="button"
                             onClick={() => toggleNarration(openingSource)}
-                            className="min-h-[50px] px-6 py-3 rounded-2xl bg-canva-yellow hover:brightness-105 text-canva-ink font-extrabold text-sm sm:text-base shadow-canva-yellow active:translate-y-[2px] active:shadow-none inline-flex items-center gap-2 transition-all uppercase tracking-wide"
+                            className="min-h-[52px] px-6 py-3 rounded-2xl bg-[#FAD25A] hover:bg-[#F5C642] border-b-4 border-[#D9A726] text-[#1F2937] font-nunito font-extrabold text-sm sm:text-base active:translate-y-0.5 active:border-b-2 inline-flex items-center gap-2 transition-all uppercase tracking-wide"
                         >
                             {isOpeningActive ? (
                                 <Pause className="w-5 h-5" strokeWidth={2.25} aria-hidden="true" />
@@ -69,38 +103,14 @@ export default function HomeCoverView({ chapter, onStart }) {
                     </div>
                 </div>
 
-                {/* Right Illustration / Cover Art */}
+                {/* Right Animated School & 3 Students Illustration */}
                 <div className="lg:col-span-5">
-                    {chapter.cover_image_url ? (
-                        <div className="rounded-3xl border-2 border-canva-border overflow-hidden bg-canva-pastelMint">
-                            <img
-                                src={chapter.cover_image_url}
-                                alt={`Sampul ${chapter.title}`}
-                                width="640"
-                                height="480"
-                                fetchpriority="high"
-                                className="w-full aspect-[4/3] object-cover"
-                            />
-                        </div>
-                    ) : (
-                        <div className="rounded-3xl border-2 border-canva-pastelMintBorder bg-canva-pastelMint p-8 flex flex-col items-center justify-center text-center space-y-4 aspect-[4/3]">
-                            <div className="w-20 h-20 rounded-3xl bg-white border-2 border-canva-border shadow-canva-soft flex items-center justify-center text-canva-green">
-                                <BookOpen className="w-10 h-10" strokeWidth={2.25} aria-hidden="true" />
-                            </div>
-                            <div className="space-y-1">
-                                <p className="font-display font-bold text-xl text-canva-ink">
-                                    Modul Audiobook Interaktif
-                                </p>
-                                <p className="text-sm font-medium text-canva-muted">
-                                    {chapter.lessons?.length || 0} Materi dan {chapter.quiz_questions?.length || 0} Soal Kuis Seru
-                                </p>
-                            </div>
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-canva-border text-xs font-bold text-canva-blue">
-                                <Headphones className="w-3.5 h-3.5" strokeWidth={2.25} aria-hidden="true" />
-                                <span>Lengkap dengan Narasi Suara</span>
-                            </span>
-                        </div>
-                    )}
+                    <InteractiveSchoolIllustration
+                        coverImageUrl={chapter.cover_image_url}
+                        chapterTitle={chapter.title}
+                        isNarrating={isNarrationPlaying}
+                        onInteract={() => playSfx('tap')}
+                    />
                 </div>
             </div>
 
@@ -108,4 +118,3 @@ export default function HomeCoverView({ chapter, onStart }) {
         </div>
     );
 }
-

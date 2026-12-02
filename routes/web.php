@@ -12,8 +12,8 @@ use App\Http\Controllers\MediaStreamController;
 use Illuminate\Support\Facades\Route;
 
 // Public Student Audiobook SPA (No Login Required)
-Route::get('/', fn () => view('audiobook'))->name('audiobook.home');
-Route::get('/bab/{slug?}', fn () => view('audiobook'))->name('audiobook.chapter');
+Route::get('/', fn() => view('audiobook'))->name('audiobook.home');
+Route::get('/bab/{slug?}', fn() => view('audiobook'))->name('audiobook.chapter');
 
 // cPanel-safe Media Streaming with Byte-Range Support
 Route::get('/media/{path}', [MediaStreamController::class, 'show'])
@@ -27,7 +27,7 @@ Route::prefix('api/v1/audiobook')->name('api.audiobook.')->group(function () {
 });
 
 // Convenience redirect for legacy /login bookmarks
-Route::get('/login', fn () => redirect()->route('guru.login'))->name('login');
+Route::get('/login', fn() => redirect()->route('guru.login'))->name('login');
 
 // Single-Role Teacher Dashboard (/guru/*)
 Route::prefix('guru')->name('guru.')->group(function () {
