@@ -2,10 +2,11 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Student;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cookie;
 use Symfony\Component\HttpFoundation\Response;
-use App\Models\Student;
 
 class StudentMiddleware
 {
@@ -23,23 +24,35 @@ class StudentMiddleware
                 if ($student) {
                     $request->session()->put('student_id', $student->id);
                 } else {
-                    \Illuminate\Support\Facades\Cookie::queue(\Illuminate\Support\Facades\Cookie::forget('remember_student_id'));
-                    return redirect()->route('student.login');
+                    Cookie::queue(Cookie::forget('remember_student_id'));
+                    return $this->unauthenticatedResponse($request);
                 }
             } else {
-                return redirect()->route('student.login');
+                return $this->unauthenticatedResponse($request);
             }
         }
-        
+
         $student = Student::find($request->session()->get('student_id'));
         if (!$student) {
             $request->session()->forget('student_id');
-            return redirect()->route('student.login');
+            return $this->unauthenticatedResponse($request);
         }
 
-        // Share student with views
+        // Share student with views and attach to request attributes
         view()->share('currentStudent', $student);
+        $request->attributes->set('currentStudent', $student);
 
         return $next($request);
+    }
+
+    private function unauthenticatedResponse(Request $request): Response
+    {
+        if ($request->expectsJson() || $request->is('student/api/*')) {
+            return response()->json([
+                'message' => 'Sesi belajar telah berakhir. Silakan masuk kembali.',
+            ], 401);
+        }
+
+        return redirect()->route('student.login');
     }
 }

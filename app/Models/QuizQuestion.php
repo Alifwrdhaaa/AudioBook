@@ -10,7 +10,10 @@ class QuizQuestion extends Model
     use HasFactory;
 
     protected $fillable = [
-        'quiz_id', 'question', 'question_type'
+        'quiz_id',
+        'question',
+        'question_type',
+        'explanation',
     ];
 
     public function quiz()

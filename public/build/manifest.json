@@ -1,6 +1,10 @@
 {
+  "_bootstrap-CIomGrQN.js": {
+    "file": "assets/bootstrap-CIomGrQN.js",
+    "name": "bootstrap"
+  },
   "resources/css/app.css": {
-    "file": "assets/app-CkZqitpm.css",
+    "file": "assets/app-bgwuXoBs.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -8,10 +12,31 @@
       "app.css"
     ]
   },
+  "resources/css/student.css": {
+    "file": "assets/student-CDVV_FSd.css",
+    "src": "resources/css/student.css",
+    "isEntry": true,
+    "name": "student",
+    "names": [
+      "student.css"
+    ]
+  },
   "resources/js/app.js": {
-    "file": "assets/app-BfpX1doZ.js",
+    "file": "assets/app-BrWSwLqB.js",
     "name": "app",
     "src": "resources/js/app.js",
-    "isEntry": true
+    "isEntry": true,
+    "imports": [
+      "_bootstrap-CIomGrQN.js"
+    ]
+  },
+  "resources/js/student/main.jsx": {
+    "file": "assets/main-Dn9PU0o_.js",
+    "name": "main",
+    "src": "resources/js/student/main.jsx",
+    "isEntry": true,
+    "imports": [
+      "_bootstrap-CIomGrQN.js"
+    ]
   }
 }

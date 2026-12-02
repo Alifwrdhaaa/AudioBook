@@ -1,14 +1,22 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Auth\StudentAuthController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Student\Api\StudentApiController;
+use App\Http\Controllers\Student\MediaStreamController;
+use App\Http\Controllers\Student\StudentSpaController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 })->name('welcome');
 
-// Admin Routes
+// cPanel-safe media streaming route with HTTP byte-range support
+Route::get('/media/{path}', [MediaStreamController::class, 'show'])
+    ->where('path', '.*')
+    ->name('media.stream');
+
+// Admin Routes (Untouched)
 Route::middleware(['auth:admin', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
     Route::resource('teachers', \App\Http\Controllers\Admin\TeacherController::class);
@@ -19,7 +27,7 @@ Route::middleware(['auth:admin', 'role:admin'])->prefix('admin')->name('admin.')
     Route::resource('students', \App\Http\Controllers\Admin\StudentController::class)->only(['index', 'destroy']);
 });
 
-// Teacher Routes
+// Teacher Routes (Untouched)
 Route::middleware(['auth:teacher', 'role:teacher'])->prefix('teacher')->name('teacher.')->group(function () {
     Route::get('/dashboard', [\App\Http\Controllers\Teacher\DashboardController::class, 'index'])->name('dashboard');
     Route::resource('classes', \App\Http\Controllers\Teacher\ClassController::class);
@@ -38,24 +46,36 @@ Route::middleware(['auth:teacher', 'role:teacher'])->prefix('teacher')->name('te
     Route::post('/attempts/{attempt}/grade', [\App\Http\Controllers\Teacher\StudentProgressController::class, 'gradeAttempt'])->name('attempts.grade');
 });
 
-// Student Guest Routes
+// Student Routes (Auth + Redesigned React SPA + Student JSON API)
 Route::prefix('student')->name('student.')->group(function () {
     Route::get('/login', [StudentAuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [StudentAuthController::class, 'login']);
     Route::post('/logout', [StudentAuthController::class, 'logout'])->name('logout');
 
     Route::middleware(['student'])->group(function () {
-        Route::get('/dashboard', [\App\Http\Controllers\Student\DashboardController::class, 'index'])->name('dashboard');
-        Route::get('/leaderboard', [\App\Http\Controllers\Student\DashboardController::class, 'leaderboard'])->name('leaderboard');
-        Route::get('/subjects/{subject}', [\App\Http\Controllers\Student\DashboardController::class, 'showSubject'])->name('subjects.show');
-        
-        // Course Consumption Routes
-        Route::get('/materials/{material}', [\App\Http\Controllers\Student\CourseController::class, 'showMaterial'])->name('materials.show');
-        Route::post('/materials/{material}/complete', [\App\Http\Controllers\Student\CourseController::class, 'completeMaterial'])->name('materials.complete');
+        // React SPA Shell Routes
+        Route::get('/dashboard', [StudentSpaController::class, 'dashboard'])->name('dashboard');
+        Route::get('/leaderboard', [StudentSpaController::class, 'leaderboard'])->name('leaderboard');
+        Route::get('/subjects/{subject}', [StudentSpaController::class, 'showSubject'])->name('subjects.show');
+        Route::get('/modules/{slugOrId}', [StudentSpaController::class, 'showModule'])->name('modules.show');
+        Route::get('/materials/{material}', [StudentSpaController::class, 'showMaterial'])->name('materials.show');
+        Route::get('/quizzes/{quiz}', [StudentSpaController::class, 'showQuiz'])->name('quizzes.show');
 
-        // Quiz Routes
-        Route::get('/quizzes/{quiz}', [\App\Http\Controllers\Student\QuizController::class, 'show'])->name('quizzes.show');
+        // Legacy POST compatibility routes
+        Route::post('/materials/{material}/complete', [\App\Http\Controllers\Student\CourseController::class, 'completeMaterial'])->name('materials.complete');
         Route::post('/quizzes/{quiz}', [\App\Http\Controllers\Student\QuizController::class, 'store'])->name('quizzes.store');
+
+        // Read-optimized Student JSON API v1
+        Route::prefix('api/v1')->name('api.')->group(function () {
+            Route::get('/bootstrap', [StudentApiController::class, 'bootstrap'])->name('bootstrap');
+            Route::get('/modules', [StudentApiController::class, 'modules'])->name('modules.index');
+            Route::get('/modules/{slugOrId}', [StudentApiController::class, 'showModule'])->name('modules.show');
+            Route::post('/materials/{material}/complete', [StudentApiController::class, 'completeMaterial'])->name('materials.complete');
+            Route::get('/quizzes/{quiz}', [StudentApiController::class, 'showQuiz'])->name('quizzes.show');
+            Route::post('/quizzes/{quiz}/check-answer', [StudentApiController::class, 'checkAnswer'])->name('quizzes.check');
+            Route::post('/quizzes/{quiz}/submit', [StudentApiController::class, 'submitQuiz'])->name('quizzes.submit');
+            Route::get('/leaderboard', [StudentApiController::class, 'leaderboard'])->name('leaderboard');
+        });
     });
 });
 
