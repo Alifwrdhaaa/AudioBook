@@ -1,41 +1,27 @@
-# DESIGN.md: Petualangan Bahasa (Tactile Storybook)
+# DESIGN.md: Petualangan Bahasa (Canva Mint Storybook)
 
 Dial: ENERGY 2 / RHYTHM 3 / MOTION 2
 
 ## 1. Visual Identity & Direction
-- **Product:** Petualangan Bahasa (`audiobook.my.id`), interactive educational audiobook platform for 5th-grade elementary students (Kelas 5 SD, Kurikulum Merdeka).
-- **Visual Language:** Tactile Storybook. Warm paper surfaces, deep legible ink, crisp `2px` outlines, and physical hard-offset shadows that resemble printed activity books and wooden classroom flashcards.
-- **Identity Motif:** Tactile storybook card with `2px solid #18222F` border, `0 4px 0 0 #18222F` bottom edge, and physical press state (`active:translate-y-[2px] active:shadow-none`).
+- **Product:** Petualangan Bahasa (`audiobook.my.id`), interactive elementary audiobook learning platform (Kelas 5 SD) without student login friction.
+- **Visual Language:** Clean Canva-style pastel mint canvas (`#EBF7F3`) framing crisp white content sheets (`#FFFFFF`, `rounded-3xl`, border `#D9ECE6`) with colorful semantic action pills.
+- **Identity Motif:** Centered white storybook card with soft pastel sub-cards, rounded bold headings (`Fredoka`), and tactile bottom-border press states on buttons.
 
 ## 2. Verified WCAG AA Color Tokens
-| Token | Hex | Usage & Paired Foreground | Verified Contrast | Reason (R-31) |
-| :--- | :--- | :--- | :--- | :--- |
-| `sb-paper` | `#FAF8F3` | Primary canvas background with `#18222F` ink | 15.12:1 (AA/AAA) | Warm off-white paper reduces harsh screen glare for 5th-grade readers. |
-| `sb-sand` | `#F3EFE6` | Secondary recessed surfaces with `#18222F` / `#475569` | >= 6.5:1 (AA) | Separates navigation rails, headers, and inactive tabs without heavy drop shadows. |
-| `sb-ink` | `#18222F` | Primary headings, body text, and crisp `2px` borders | 15.12:1 on paper | High-legibility charcoal ink anchors the storybook print aesthetic. |
-| `sb-slate` | `#475569` | Supporting descriptions and secondary metadata | 7.14:1 on paper | Readable muted tone that preserves clear visual hierarchy under headings. |
-| `sb-forest` | `#167A4B` | Primary CTAs and Fakta indicators (`#FFFFFF` text) | 5.36:1 (AA) | Calm forest green communicates completion and verifiable facts without neon glare. |
-| `sb-forest-border` | `#1E8E5A` | Progress fill bars, borders, and large bold accents | N/A (non-text >= 3:1) | Matches the platform green accent while keeping `#167A4B` for normal text buttons. |
-| `sb-cobalt` | `#2563EB` | Opini indicators, active step markers, and focus rings (`#FFFFFF` text) | 5.17:1 (AA) | Distinct blue contrasts clearly against green so Fakta and Opini never rely on shape alone. |
-| `sb-amber` | `#F59E0B` | Gamified rewards, XP, and streaks (`#18222F` text ONLY) | 7.47:1 (AA) | Warm gold signals achievement and streaks with guaranteed dark-ink legibility. |
-| `sb-coral` | `#E11D48` | Error alerts and incorrect quiz answers (`#FFFFFF` text) | 4.70:1 (AA) | High-visibility coral communicates gentle correction paired with icon and text. |
+| Token | Hex | Usage & Paired Foreground | Reason (R-31) |
+| :--- | :--- | :--- | :--- |
+| `canva-canvas` | `#EBF7F3` | Main soft mint page background with `#1E293B` text (13.33:1) | Gentle pastel canvas keeps young readers focused without stark white glare. |
+| `canva-surface` | `#FFFFFF` | Main rounded-3xl learning card with `#1E293B` text (14.63:1) | Crisp card frames each page cleanly above the mint background. |
+| `canva-border` | `#D9ECE6` | Card outline and bottom depth shadow | Matches the Canva mint border language softly. |
+| `canva-green` | `#288453` | Primary `Mulai Belajar` / `LANJUTKAN` buttons (`#FFFFFF` text, 4.65:1) | Meets WCAG AA normal-text contrast while preserving fresh Canva green tone. |
+| `canva-greenBright` | `#3AA76D` | Large accent bars, icons, and progress fills | Energetic green highlight for completion and progress tracks. |
+| `canva-blue` | `#1C64C2` | Active nav pill & `FAKTA` button (`#FFFFFF` text) | Vivid sky-cobalt blue meeting AA contrast across all text sizes. |
+| `canva-blueBright` | `#2277E0` | Secondary borders and focus highlights | Matches Canva pill tab accent. |
+| `canva-yellow` | `#F4BE37` | `AUDIO PEMBUKA` / `AUDIO MATERI` & `Musik ON` (`#1E293B` text ONLY, 8.55:1) | Warm golden audio buttons stay legible with deep slate ink. |
+| `canva-coral` | `#D93838` | `OPINI` quiz option & gentle error alert (`#FFFFFF` text, 4.59:1) | Clear contrast against blue options while passing WCAG AA. |
+| Pastel cards | `#ECF9F2`, `#EEF6FF`, `#FFF8E6`, `#FFF1EB` | Numbered Tujuan cards, callouts, and interactive cards (`#1E293B` text) | Scannable pastel separation for 5th-grade readers. |
 
-Soft badge pairings:
-- Forest soft: `#ECFDF5` background + `#065F46` text.
-- Cobalt soft: `#EFF6FF` background + `#1E40AF` text.
-- Amber soft: `#FEF3C7` background + `#92400E` text.
-- Coral soft: `#FFF1F2` background + `#9F1239` text.
-
-## 3. Typography (R-06)
-- **Headings (`font-display`):** `Fredoka` (weights `600`, `700`). Rounded, friendly geometry evokes children's storybooks while staying crisp at display sizes.
-- **Body & UI (`font-reading`):** `Lexend` (weights `400`, `500`, `600`, `700`). Designed specifically to reduce visual crowding and improve reading fluency for elementary learners.
-
-## 4. Scale, Radii & Elevation (R-11, R-12, R-19)
-- **Border Radius Scale:**
-  - Cards & book covers: `rounded-2xl` (`16px`).
-  - Buttons, inputs & answer choices: `rounded-xl` (`12px`).
-  - Status badges & tags: `rounded-lg` (`8px`).
-- **Elevation:** Only clickable controls and active module cards carry hard-offset shadows (`0 4px 0 0`); static reading sections stay flat on `#FFFFFF` or `#F3EFE6` so hierarchy remains obvious.
-- **Motion (DIAL 2):** State-bound only (button press, card flip reveal, step change, active audio equalizer bars that pause immediately when audio stops). Respects `prefers-reduced-motion: reduce`.
-- **Icons (R-04):** Crisp `lucide-react` (`strokeWidth={2.25}`) in React and matching inline SVG icons in Blade. Zero raw emojis or generic AI icons (`Sparkles`, `Wand`, `Bot`, `Orbit`).
-
+## 3. Typography & Icons
+- **Display (`font-display`):** `Fredoka` (`600`, `700`) for approachable elementary headings.
+- **Body (`font-sans`):** `Plus Jakarta Sans` (`400`, `500`, `600`, `700`) for clean reading legibility.
+- **Icons:** Uniform `lucide-react` SVG icons (`strokeWidth={2.25}`).

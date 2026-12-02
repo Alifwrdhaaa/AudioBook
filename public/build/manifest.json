@@ -4,7 +4,7 @@
     "name": "bootstrap"
   },
   "resources/css/app.css": {
-    "file": "assets/app-bgwuXoBs.css",
+    "file": "assets/app-B5sJ3GlY.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -12,13 +12,13 @@
       "app.css"
     ]
   },
-  "resources/css/student.css": {
-    "file": "assets/student-CDVV_FSd.css",
-    "src": "resources/css/student.css",
+  "resources/css/audiobook.css": {
+    "file": "assets/audiobook-DSTP_y2G.css",
+    "src": "resources/css/audiobook.css",
     "isEntry": true,
-    "name": "student",
+    "name": "audiobook",
     "names": [
-      "student.css"
+      "audiobook.css"
     ]
   },
   "resources/js/app.js": {
@@ -30,10 +30,10 @@
       "_bootstrap-CIomGrQN.js"
     ]
   },
-  "resources/js/student/main.jsx": {
-    "file": "assets/main-Dn9PU0o_.js",
+  "resources/js/audiobook/main.jsx": {
+    "file": "assets/main-Bs_zr8q-.js",
     "name": "main",
-    "src": "resources/js/student/main.jsx",
+    "src": "resources/js/audiobook/main.jsx",
     "isEntry": true,
     "imports": [
       "_bootstrap-CIomGrQN.js"

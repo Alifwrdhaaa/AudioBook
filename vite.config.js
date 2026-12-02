@@ -8,8 +8,8 @@ export default defineConfig({
             input: [
                 'resources/css/app.css',
                 'resources/js/app.js',
-                'resources/css/student.css',
-                'resources/js/student/main.jsx',
+                'resources/css/audiobook.css',
+                'resources/js/audiobook/main.jsx',
             ],
             refresh: true,
         }),

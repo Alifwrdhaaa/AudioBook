@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        background-color: #EBF7F3;
+        color: #1E293B;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: #EBF7F3;
+        color: #1E293B;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        min-height: 100dvh;
+        overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+        font-family: 'Fredoka', system-ui, -apple-system, sans-serif;
+    }
+
+    a[href],
+    button:not(:disabled),
+    summary,
+    select:not(:disabled),
+    label[for],
+    input[type='range']:not(:disabled),
+    [role='button']:not([aria-disabled='true']),
+    [role='tab']:not([aria-disabled='true']) {
+        cursor: pointer;
+    }
+
+    button:disabled,
+    select:disabled,
+    input:disabled,
+    [aria-disabled='true'] {
+        cursor: not-allowed;
+    }
+
+    :focus-visible {
+        outline: 3px solid #2277E0;
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    .audiobook-prose {
+        color: #1E293B;
+        font-size: 1.0625rem;
+        line-height: 1.8;
+    }
+
+    .audiobook-prose h2,
+    .audiobook-prose h3 {
+        font-family: 'Fredoka', system-ui, sans-serif;
+        font-weight: 700;
+        color: #1E293B;
+        margin-top: 1.25em;
+        margin-bottom: 0.5em;
+    }
+
+    .audiobook-prose p {
+        margin-bottom: 1em;
+    }
+
+    .audiobook-prose ul,
+    .audiobook-prose ol {
+        padding-left: 1.5rem;
+        margin-bottom: 1em;
+    }
+
+    .audiobook-prose ul {
+        list-style-type: disc;
+    }
+
+    .audiobook-prose ol {
+        list-style-type: decimal;
+    }
+
+    .audiobook-prose li {
+        margin-bottom: 0.45rem;
+    }
+
+    .audiobook-prose strong {
+        font-weight: 700;
+        color: #1E293B;
+    }
+}
+
+input[type='range'].canva-scrubber {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 8px;
+    border-radius: 9999px;
+    background: #D9ECE6;
+}
+
+input[type='range'].canva-scrubber::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: #1C64C2;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 1px 3px rgba(30, 41, 59, 0.3);
+    cursor: pointer;
+}
+
+input[type='range'].canva-scrubber::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: #1C64C2;
+    border: 2px solid #FFFFFF;
+    cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
